@@ -1,0 +1,22 @@
+name: vps
+
+services:
+  caddy:
+    image: caddy:${CADDY_VERSION}
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - STATIC_DOMAIN=${STATIC_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+      - caddy_static:/static
+
+volumes:
+  caddy_data:
+  caddy_config:
+  caddy_static:

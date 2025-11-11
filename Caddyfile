@@ -1,0 +1,4 @@
+{$STATIC_DOMAIN} {
+    root * /static
+    file_server
+}
