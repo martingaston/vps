@@ -18,5 +18,8 @@ services:
 
 volumes:
   caddy_data:
+    external: true
   caddy_config:
+    external: true
   caddy_static:
+    external: true
